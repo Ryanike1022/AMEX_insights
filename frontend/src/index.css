@@ -1,0 +1,150 @@
+/**
+ * index.css — Global styles
+ * Loaded once in main.jsx. Sets up:
+ *   - Font imports (JetBrains Mono + Inter from Google Fonts)
+ *   - CSS reset (margins, box-sizing)
+ *   - Body background
+ *   - Custom scrollbars (terminal aesthetic)
+ *   - Selection color
+ *   - Pulse keyframe (used by skeleton loaders)
+ */
+
+/* ── Fonts ──────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #E6EDF3;
+  background-color: #0A0E14;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";   /* JetBrains Mono stylistic alternates */
+}
+
+/* ── Buttons reset ──────────────────────────────────────────────────────────── */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 1px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+/* ── Links ──────────────────────────────────────────────────────────────────── */
+a {
+  color: #3B82F6;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+a:hover {
+  color: #79C0FF;
+}
+
+/* ── Scrollbars (terminal-style, thin) ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0E14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2630;
+  border-radius: 4px;
+  transition: background 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #384455;
+}
+
+::-webkit-scrollbar-corner {
+  background: #0A0E14;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1F2630 #0A0E14;
+}
+
+/* ── Text selection ────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #E6EDF3;
+}
+
+/* ── Heading defaults (will be overridden per-component) ──────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ── Disable number input spinners ─────────────────────────────────────────── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ── Recharts tooltip override (consistent with theme) ─────────────────────── */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.recharts-default-tooltip {
+  background: #161C24 !important;
+  border: 1px solid #2A3441 !important;
+  border-radius: 4px !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 11px !important;
+  padding: 8px 12px !important;
+}
+
+/* ── Utility: tabular figures (aligned numerals) ──────────────────────────── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Skeleton loader pulse ─────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 0.25; }
+}
+
+/* ── Fade-in for chart entrances ───────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
